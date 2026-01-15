@@ -1,0 +1,427 @@
+
+@media screen and (max-width: 750px) {
+
+/* 全体設定 */
+
+body{
+    font-family: "Noto Sans JP", serif;
+    font-weight: 400;
+    font-style: normal;
+    color: var(--color-heading)
+}
+
+img{
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+a{
+    text-decoration: none;
+    color: var(--color-heading)
+}
+
+ul, li{
+    list-style: none;
+}
+
+.pc{
+    display: none;
+}
+
+:root {
+  --color-text-main: #512c1d;
+  --color-text-sub:  #6b5a4a;
+  --color-text-other: #ffffffcc;
+  --color-heading:  #2d1910cc;
+  --color-accent:   #519951;
+
+  --color-bg-main:  #faf7f2;
+  --color-bg-sub:   #fdfcf8;
+}
+
+
+/* ヘッダー */
+header{
+    width: 100%;
+    height: 50px;
+    background-color: var(--color-bg-main);
+    position: fixed;
+    top:0;
+    left: 0;
+    z-index: 10;
+  }
+
+#logo{
+    width: 25%;
+    margin: 5px;
+    float:left;
+}
+
+
+/* ハンバーガーメニュー */
+#nav-toggle{
+    width: 30px;
+    height: 25px;
+    position: fixed;
+    top: 15px;
+    right: 20px;
+    z-index: 1000;
+}
+
+
+#nav-toggle>div{
+   position: relative;
+    width: 100%;
+    height:100%;
+}
+
+#nav-toggle span{
+    position: absolute;
+    display: block;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background-color: var(--color-heading);
+    transition: transform 0.6s ease-in-out, top 0.5s ease;
+}
+
+
+#nav-toggle span:nth-child(1){
+    top: 0;
+}
+#nav-toggle span:nth-child(2){
+    top: 10px;
+}
+
+#nav-toggle span:nth-child(3){
+    top:20px;
+}
+
+.open #nav-toggle span:nth-child(1){
+    transform: rotate(45deg);
+    top:10px;
+}
+.open #nav-toggle span:nth-child(2){
+    opacity: 0;
+}
+
+.open #nav-toggle span:nth-child(3){
+    transform: rotate(-45deg);
+    top:10px;
+} 
+
+
+/* グローバルナビゲーション */
+#global-nav{
+    background-color: rgba(249, 249, 249, 0.9);
+    width: 100%;
+    height: 100vh;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 900;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: var(--color-heading);
+    font-size: 29px;
+    text-align: center;
+    transition: visibility 0.7s ease;
+    visibility: hidden;
+    opacity: 0;
+}
+.open #global-nav{
+    visibility: visible;
+    opacity: 1;
+}
+
+#global-nav ul{
+    opacity: 0;
+    transform: translateY(-200px);
+    transition: all 0.7s ease;
+}
+
+
+.open #global-nav ul{
+    opacity: 1;
+    transform: translateY(0);
+}
+
+#global-nav a{
+    display: block;
+    padding: 10px 0;
+}
+
+/* ボタンを非表示 */
+.btn,
+.fixed-btn{
+  visibility: hidden;
+}
+
+/* メインビジュアル */
+main{
+     padding-top: 50px;
+}
+
+
+/* ヒーロー */
+.hero {
+    height: 40vh;
+    min-height: 220px;
+    max-height: 300px;
+    position: relative;
+    overflow: hidden;
+}
+
+ .hero img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: right center;
+  }
+
+/* セクション設定 */
+section h2{
+    font-size: 1.5rem;
+    text-align: center;
+    margin-bottom: 10px;
+    line-height: 200%;
+    color: var(--color-heading);
+   }
+
+/* 日本語を追加 */
+section h2 span{
+    display: block;
+    font-size: 0.8rem;
+    letter-spacing: 0.4em;
+    margin-top: 0px;
+    line-height:100% ;
+}
+
+/* アバウト */
+
+#about{
+  margin-top: 30px;
+}
+
+#about .about-inner{
+  display: block;
+  text-align: center;
+  margin-top: 30px;
+}
+
+/* メニュー */
+  .menu {
+    padding: 50px 20px;
+  }
+
+  .menu h2 {
+    margin-bottom: 24px;
+  }
+
+  .menu h2 span {
+    display: block;
+    margin-top: 6px;
+    font-size: 12px;
+  }
+
+  /* GRIDを縦並びに変更 */
+  .menu-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 36px;
+  }
+
+  /* テキストと写真をセットで表示 */
+  .menu-text,
+  .menu-photo {
+    width: 100%;
+    text-align: center;
+  }
+
+  /* 見出し */
+  .menu-sub {
+    font-size: 16px;
+    margin-top: 8px;
+    margin-bottom: 12px;
+    text-align: center;
+    letter-spacing: 0.08em;
+  }
+
+  /* メニューリスト */
+  .menu-list {
+    max-width: 280px;
+    margin: 0 auto 16px;
+    padding: 0;
+  }
+
+  .menu-list li {
+    display: flex;
+    justify-content: space-between;
+    padding: 2px 0;
+    font-size: 13px;
+    line-height: 1.6;
+  }
+
+  .menu-list .item {
+    text-align: left;
+  }
+
+  .menu-list .price {
+    text-align: right;
+  }
+
+  /* 写真 */
+  .menu-photo img {
+    width: 80%;
+    max-width: 300px;
+    margin: 0 auto 8px;
+    display: block;
+    border-radius: 10px;
+  }
+
+  /* 並び順を調整 */
+  .menu-text:nth-of-type(1) {
+    order: 1; /* 飲みものテキスト */
+  }
+  .menu-photo:nth-of-type(1) {
+    order: 2; /* 飲みもの写真 */
+  }
+  .menu-text:nth-of-type(2) {
+    order: 3; /* 甘いものテキスト */
+  }
+  .menu-photo:nth-of-type(2) {
+    order: 4; /* 甘いもの写真 */
+  }
+
+  /* ブロックごとの間 */
+  .menu-text + .menu-photo,
+  .menu-photo + .menu-text {
+    margin-top: 12px;
+  }
+
+
+  .menu-photo img {
+    max-width: 90%;
+  }
+
+  .menu-list li {
+    justify-content: space-between;
+  }
+
+
+/* インフォメーション */
+#info{
+  display: block;
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+#info ul li {
+  margin-bottom: 8px;
+  border-bottom: 1px dashed var(--color-bg-sub);
+}
+
+#info ul li span{
+   color: var(--color-text-main);
+    font-weight: normal;
+    margin-right: 10px;
+   }
+
+/* アクセス */
+#access {
+   background-color: var(--color-bg-sub);
+    padding: 30px 0 ;
+}
+
+.access-inner {
+  display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .map {
+    width: 90%;
+    max-width: 360px;
+    aspect-ratio: 5/ 3;
+    border-radius: 12px;
+  }
+
+
+.access-text{
+  display: block;
+  text-align: center;
+  margin-top: 20px;
+}
+
+.access-text dt{
+  color: var(--color-heading);
+}
+
+.access-text dt{
+  color: var(--color-heading);
+}
+
+.access-text dd{
+ margin: 0 auto 12px;
+  line-height: 1.6;
+}
+
+
+/* フッター */
+  .footer {
+    padding: 32px 20px 24px;
+    text-align: center;
+  }
+
+  .footer-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+  }
+
+  /* ロゴ */
+  .footer-logo img {
+    width: 120px;
+    height: auto;
+  }
+
+  /* SNS */
+  .footer-social {
+    display: flex;
+    gap: 16px;
+    font-size: 13px;
+  }
+
+  .footer-social a {
+    text-decoration: none;
+  }
+
+  /* ナビ */
+  .footer-nav {
+    display: grid;
+    grid-template-columns: repeat(2, auto);
+    gap: 12px 24px;
+    font-size: 12px;
+    margin-top: 8px;
+  }
+
+  .footer-social a{
+    font-size: 20px;
+  }
+
+  .footer-nav a {
+    text-decoration: none;
+    letter-spacing: 0.08em;
+  }
+
+  /* コピーライト */
+  .footer-copy {
+    margin-top: 8px;
+    font-size: 11px;
+    opacity: 0.6;
+} 
+}
